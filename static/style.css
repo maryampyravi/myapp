@@ -1,0 +1,174 @@
+body {
+    font-family: Tahoma, sans-serif;
+    direction: rtl;
+    text-align: right;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7f6;
+}
+
+header {
+    background-color: #007bff;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.5em;
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    background-color: #0056b3;
+}
+
+.container {
+    display: flex;
+    max-width: 1200px;
+    margin: 20px auto;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    min-height: 80vh;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 250px;
+    padding: 20px;
+    border-left: 1px solid #eee;
+    background-color: #f9f9f9;
+}
+
+.sidebar h2 {
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 5px;
+    margin-top: 20px;
+    font-size: 1.2em;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+}
+
+.sidebar li.active {
+    font-weight: bold;
+    color: #007bff;
+}
+
+.chat-area {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+/* کنترل‌های ارسال پیام و فایل */
+.chat-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 5px;
+    background-color: #fff;
+}
+
+.message-form {
+    flex-grow: 1;
+    display: flex;
+    gap: 5px;
+}
+
+.message-form input[type="text"] {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.message-form button, .file-form button {
+    padding: 10px 15px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* استایل برای فرم فایل */
+.file-form {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border-right: 1px solid #2411d0; /* جدا کننده فرم پیام و فایل */
+    padding-right: 10px;
+}
+
+/* مخفی کردن input اصلی فایل و استایل دهی به label */
+.file-form input[type="file"] {
+    display: none; /* input اصلی را مخفی می کنیم */
+}
+
+.file-label {
+    background-color: #6c757d;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+
+/* لیست پیام‌ها */
+.messages-list {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column-reverse; /* پیام‌های جدید پایین‌تر */
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.message {
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 15px;
+    max-width: 70%;
+    line-height: 1.5;
+}
+
+.message strong {
+    display: block;
+    font-size: 0.9em;
+    margin-bottom: 3px;
+}
+
+.message small {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.75em;
+    color: #666;
+}
+
+.mine {
+    background-color: #dcf8c6;
+    align-self: flex-end;
+}
+
+.other {
+    background-color: #f1f1f1;
+    align-self: flex-start;
+}

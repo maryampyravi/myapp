@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- !!! تکنیک شبیه‌سازی بلادرنگ بدون جاوااسکریپت !!! -->
+    <meta http-equiv="refresh" content="50">
+    
+    <title>چت روم داخلی</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>خوش آمدید، {{ username }}</h1>
+        <nav>
+            <a href="{{ url_for('logout') }}">خروج</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- بخش جانبی -->
+        <aside class="sidebar">
+            <h2>کاربران فعال ({{ active_users|length }})</h2>
+            <ul>
+                {% for user in active_users %}
+                    <li class="{{ 'active' if user == username else '' }}">{{ user }}</li>
+                {% endfor %}
+            </ul>
+            
+            <h2>فایل‌های مشترک</h2>
+            <ul>
+            {% for file in files %}
+                <li>
+                    <a href="{{ url_for('download_file', filename=file.filename) }}" target="_blank" title="دانلود">{{ file.original_filename }}</a>
+                    <small> - توسط {{ file.uploader }}</small>
+                </li>
+            {% endfor %}
+            </ul>
+        </aside>
+
+        <!-- بخش اصلی چت و ارسال -->
+        <main class="chat-area">
+            
+            <!-- ناحیه کنترل ارسال (شامل پیام و فایل) -->
+            <div class="chat-controls">
+                
+                <!-- 1. فرم ارسال پیام متنی -->
+                <form method="POST" action="{{ url_for('chat') }}" class="message-form">
+                    <input type="text" name="message" placeholder="پیام خود را بنویسید..." required>
+                    <button type="submit">ارسال پیام</button>
+                </form>
+
+                <!-- 2. فرم ارسال فایل -->
+                <form method="POST" action="{{ url_for('chat') }}" enctype="multipart/form-data" class="file-form">
+                    <label for="file-upload-input" class="file-label">انتخاب فایل</label>
+                    <input type="file" name="file" id="file-upload-input" required>
+                    <input type="file" name="video_file" id="video-upload-input" accept="video/mp4,video/webm,video/quicktime">
+                    <button type="submit">آپلود فایل</button>
+                    <!-- نکته: اگر ظاهر input type="file" خوشایند نیست، می‌توانید آن را با CSS مخفی کنید و به جای آن از Label استفاده کنید که با CSS بهتر استایل می‌شود. در اینجا ساده‌ترین حالت استفاده شده. -->
+                </form>
+
+               
+
+
+
+                
+            </div>
+           
+
+            <div class="message received">
+                 <p>{{ messages.sender }}:</p>
+                 {% if messages.is_video %}
+                     <video width="320" height="240" controls>
+                         <source src="{{ url_for('serve_video', filename=message.video_url) }}" type="video/mp4">
+                         مرورگر شما از تگ ویدئو پشتیبانی نمی‌کند.
+                     </video>
+                 {% else %}
+                     <p>{{ messages.text }}</p>
+                 {% endif %}
+           </div>
+            
+            <div class="messages-list">
+                <!-- نمایش پیام‌ها -->
+                {% for message in messages %}
+                <div class="message {% if message.username == username %}mine{% else %}other{% endif %}">
+                    <strong>{{ message.username }}</strong>
+                    <p>{{ message.content }}</p>
+                    <small>{{ message.created_at.strftime('%H:%M:%S') }}</small>
+                </div>
+                {% endfor %}
+            </div>
+        </main>
+    </div>
+</body>
+</html>
